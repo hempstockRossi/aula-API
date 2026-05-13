@@ -1,0 +1,123 @@
+<!DOCTYPE html> <!-- Define o tipo do documento como HTML5 -->
+<html lang="pt-BR"> <!-- Elemento raiz; lang informa o idioma ao navegador -->
+
+<head> <!-- Seção de metadados — não aparece visualmente na página -->
+
+    <meta charset="UTF-8"> <!-- Permite exibir acentos e caracteres especiais -->
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0"> <!-- Faz a página se adaptar a celulares -->
+
+    <title>Explorador de Mapas</title> <!-- Texto que aparece na aba do navegador -->
+
+    <!-- Carrega o CSS da biblioteca OpenLayers via CDN (estilos do mapa) -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/ol@v10.6.1/ol.css">
+
+    <!-- Carrega o CSS próprio desta página -->
+    <link rel="stylesheet"
+          href="../css/pesquisa.css">
+
+</head>
+
+<body> <!-- Corpo da página — tudo que o usuário vê está aqui -->
+
+    <!-- HEADER: faixa do topo com título e descrição -->
+    <header class="header">
+
+        <h1>OpenLayers Explorer</h1> <!-- Título principal da página -->
+
+        <p>
+            Clique no mapa para explorar coordenadas <!-- Subtítulo explicativo -->
+        </p>
+
+    </header>
+
+    <!-- MAIN / CONTAINER: área central que agrupa todos os cards -->
+    <main class="container">
+
+        <!-- CARD ESQUERDO: busca por nome + instruções -->
+        <section class="window instrucoes">
+
+            <div class="title-bar"> <!-- Barra de título do card -->
+                Pesquisa.exe
+            </div>
+
+            <!-- FORMULÁRIO: envia o nome da cidade para o JavaScript -->
+            <form id="formPesquisa">
+
+                <input
+                    type="text"                        
+                    id="cidadeInput"                   
+                    placeholder="Digite uma cidade..." 
+                >
+
+                <button type="submit"> <!-- Botão que dispara o evento submit -->
+                    Pesquisar
+                </button>
+
+            </form>
+
+            <!-- Separador visual entre o formulário e as instruções -->
+            <hr class="divisor">
+
+            <!-- Lista de instruções rápidas -->
+            <ul id="lista-instrucoes">
+                <p> Instruções</p>
+
+                <li> Arraste para navegar</li>
+
+                <li> Scroll para zoom</li>
+
+                <li> Clique para ver coordenadas</li>
+
+            </ul>
+
+        </section>
+
+        <!-- COLUNA DIREITA: resultado + mapa empilhados verticalmente -->
+        <div class="coluna-direita">
+
+            <!-- CARD RESULTADO: exibe as coordenadas do ponto clicado -->
+            <section class="window resultado">
+
+                <div class="title-bar"> <!-- Barra de título do card -->
+                    Coordenadas.txt
+                </div>
+
+                <!-- Div onde o JavaScript injeta as coordenadas do clique -->
+                <div id="resultado">
+
+                    <p>
+                        Clique em um ponto do mapa para ver as coordenadas. <!-- Mensagem inicial -->
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- CARD MAPA: exibe o mapa interativo abaixo do resultado -->
+            <section class="window mapa-window">
+
+                <div class="title-bar"> <!-- Barra de título do card -->
+                    mapa.exe
+                </div>
+
+                <!-- Div onde o OpenLayers renderiza o mapa; id "mapa" é obrigatório para o JS -->
+                <div id="mapa"></div>
+
+            </section>
+
+        </div> <!-- fim .coluna-direita -->
+
+    </main>
+
+    <!-- Carrega a biblioteca OpenLayers via CDN (deve vir antes do JS próprio) -->
+    <script src="https://cdn.jsdelivr.net/npm/ol@v10.6.1/dist/ol.js"></script>
+
+    <!-- Carrega o JS próprio da página por último, garantindo que o HTML já existe -->
+    <script src="../js/pesquisa.js"></script>
+
+</body>
+
+</html>

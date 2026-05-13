@@ -1,0 +1,327 @@
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+* {
+    margin: 0;          /* Remove espaçamento externo padrão de todos os elementos */
+    padding: 0;         /* Remove espaçamento interno padrão de todos os elementos */
+    box-sizing: border-box; /* Faz padding e border entrarem no tamanho total do elemento */
+}
+
+/* ========================= */
+/* BODY */
+/* ========================= */
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif; /* Define a fonte padrão da página */
+
+    min-height: 100vh; /* Garante que o body ocupe pelo menos a altura total da tela */
+
+    background: #0f172a; /* Cor de fundo principal (azul bem escuro) */
+
+    background-image:
+        radial-gradient(circle at top left, #1e293b 0%, transparent 40%),   /* Gradiente suave no canto superior esquerdo */
+        radial-gradient(circle at bottom right, #2563eb33 0%, transparent 40%); /* Gradiente azul no canto inferior direito */
+
+    color: #e2e8f0; /* Cor padrão do texto (cinza claro) */
+
+    padding: 40px 20px; /* Espaçamento interno: 40px em cima/baixo, 20px nas laterais */
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+.header {
+
+    width: 100%;               /* Ocupa toda a largura disponível */
+
+    max-width: 1200px;         /* Limita a largura máxima para não esticar demais em telas grandes */
+
+    margin: 0 auto 30px auto;  /* Centraliza horizontalmente e adiciona 30px de espaço abaixo */
+
+    background: rgba(15, 23, 42, 0.85); /* Fundo semitransparente (efeito vidro) */
+
+    border: 1px solid rgba(255,255,255,0.08); /* Borda sutil semitransparente */
+
+    backdrop-filter: blur(10px); /* Aplica desfoque no que está atrás do header (efeito glassmorphism) */
+
+    border-radius: 20px; /* Arredonda os cantos do card */
+
+    padding: 30px; /* Espaçamento interno do header */
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.35); /* Sombra suave abaixo do header */
+}
+
+.header h1 {
+
+    font-size: 2rem; /* Tamanho do título principal */
+
+    margin-bottom: 10px; /* Espaço abaixo do h1 antes do parágrafo */
+
+    color: #f8fafc; /* Cor branca quase pura para o título */
+}
+
+.header p {
+
+    color: #94a3b8; /* Cor cinza azulado para o subtítulo */
+
+    font-size: 1rem; /* Tamanho padrão do subtítulo */
+}
+
+/* ========================= */
+/* CONTAINER */
+/* ========================= */
+
+.container {
+
+    width: 100%;        /* Ocupa toda a largura disponível */
+
+    max-width: 1200px;  /* Limita a largura máxima */
+
+    margin: auto;       /* Centraliza horizontalmente na página */
+
+    display: flex;      /* Ativa o layout flexbox — coloca os filhos lado a lado */
+
+    gap: 25px;          /* Espaço de 25px entre os cards filhos */
+
+    align-items: flex-start; /* Alinha os cards pelo topo (não estica para igualar alturas) */
+}
+
+/* ========================= */
+/* COLUNA DIREITA */
+/* ========================= */
+
+.coluna-direita {
+
+    flex: 1;            /* Ocupa todo o espaço restante ao lado do card do formulário */
+
+    display: flex;      /* Ativa flexbox dentro da coluna */
+
+    flex-direction: column; /* Empilha resultado e mapa verticalmente */
+
+    gap: 25px;          /* Espaço de 25px entre o card de resultado e o card de mapa */
+}
+
+/* ========================= */
+/* CARDS */
+/* ========================= */
+
+.window {
+
+    background: rgba(15, 23, 42, 0.85); /* Fundo semitransparente igual ao header */
+
+    border: 1px solid rgba(255,255,255,0.08); /* Borda sutil */
+
+    border-radius: 20px; /* Cantos arredondados */
+
+    padding: 25px; /* Espaçamento interno do card */
+
+    backdrop-filter: blur(12px); /* Desfoque atrás do card */
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.35); /* Sombra suave abaixo do card */
+}
+
+/* ========================= */
+/* TITULO */
+/* ========================= */
+
+.title-bar {
+
+    font-size: 1.1rem; /* Tamanho um pouco maior que o texto normal */
+
+    font-weight: bold; /* Texto em negrito */
+
+    margin-bottom: 20px; /* Espaço abaixo do título antes do conteúdo do card */
+
+    color: #f8fafc; /* Cor branca quase pura */
+
+    border-left: 4px solid #3b82f6; /* Linha azul vertical à esquerda do título */
+
+    padding-left: 10px; /* Afasta o texto da linha azul */
+}
+
+/* ========================= */
+/* FORM */
+/* ========================= */
+
+form {
+
+    display: flex;          /* Ativa flexbox dentro do formulário */
+
+    flex-direction: column; /* Empilha input e botão verticalmente */
+
+    gap: 12px;              /* Espaço entre input e botão */
+}
+
+input {
+
+    padding: 13px;                              /* Espaçamento interno do campo */
+
+    border: 1px solid rgba(255,255,255,0.08);  /* Borda sutil */
+
+    border-radius: 12px;                        /* Cantos arredondados */
+
+    background: rgba(255,255,255,0.05);         /* Fundo levemente claro */
+
+    color: white;                               /* Cor do texto digitado */
+
+    font-size: 1rem;                            /* Tamanho do texto */
+
+    outline: none;                              /* Remove contorno padrão do navegador */
+
+    transition: border-color 0.3s, box-shadow 0.3s; /* Animação suave ao focar */
+}
+
+input::placeholder {
+
+    color: #94a3b8; /* Cor do texto de dica */
+}
+
+input:focus {
+
+    border-color: #3b82f6; /* Borda azul ao focar no campo */
+
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.2); /* Anel azul translúcido ao redor */
+}
+
+button {
+
+    padding: 13px;                                      /* Espaçamento interno */
+
+    border: none;                                       /* Remove borda padrão */
+
+    border-radius: 12px;                                /* Cantos arredondados */
+
+    background: linear-gradient(135deg, #2563eb, #3b82f6); /* Gradiente azul */
+
+    color: white;                                       /* Texto branco */
+
+    font-size: 1rem;                                    /* Tamanho do texto */
+
+    font-weight: bold;                                  /* Negrito */
+
+    cursor: pointer;                                    /* Cursor de mãozinha */
+
+    transition: transform 0.2s, box-shadow 0.2s;        /* Animação suave */
+}
+
+button:hover {
+
+    transform: translateY(-2px); /* Sobe 2px ao passar o mouse */
+
+    box-shadow: 0 8px 20px rgba(37,99,235,0.35); /* Sombra azul */
+}
+
+button:active {
+
+    transform: scale(0.98); /* Reduz levemente ao clicar */
+}
+
+/* ========================= */
+/* DIVISOR */
+/* ========================= */
+
+.divisor {
+
+    border: none;                                   /* Remove a borda padrão do hr */
+
+    border-top: 1px solid rgba(255,255,255,0.08);   /* Linha sutil semitransparente */
+
+    margin: 20px 0;                                 /* Espaço acima e abaixo da linha */
+}
+
+/* ========================= */
+/* INSTRUÇÕES */
+/* ========================= */
+
+.instrucoes {
+
+    min-width: 240px; /* Largura mínima do card */
+}
+
+#lista-instrucoes {
+
+    list-style: none; /* Remove os marcadores padrão da lista */
+
+    display: flex;          /* Ativa flexbox dentro da lista */
+
+    flex-direction: column; /* Empilha os itens verticalmente */
+
+    gap: 18px;              /* Espaço entre cada item da lista */
+
+    padding: 10px 0; /* Espaçamento interno vertical */
+}
+
+#lista-instrucoes li {
+
+    padding: 14px;          /* Espaçamento interno de cada item */
+
+    border-radius: 12px;    /* Cantos arredondados */
+
+    background: rgba(255,255,255,0.05); /* Fundo levemente claro */
+
+    border: 1px solid rgba(255,255,255,0.08); /* Borda sutil */
+
+    color: #cbd5e1;         /* Cor do texto */
+
+    font-size: 0.95rem;     /* Tamanho do texto ligeiramente menor */
+
+    line-height: 1.5;       /* Espaçamento entre linhas */
+}
+
+/* ========================= */
+/* RESULTADO */
+/* ========================= */
+
+#resultado {
+
+    min-height: 150px; /* Altura mínima para o card não ficar muito pequeno quando vazio */
+
+    padding: 20px; /* Espaçamento interno da área de resultado */
+
+    border-radius: 15px; /* Cantos arredondados internos */
+
+    background: rgba(255,255,255,0.04); /* Fundo levemente claro */
+
+    border: 1px solid rgba(255,255,255,0.08); /* Borda sutil */
+
+    line-height: 1.8; /* Espaçamento entre linhas do texto (facilita leitura) */
+
+    color: #cbd5e1; /* Cor do texto dos resultados */
+}
+
+/* ========================= */
+/* MAPA */
+/* ========================= */
+
+#mapa {
+
+    width: 100%;   /* Ocupa toda a largura do card */
+
+    height: 400px; /* Altura fixa do mapa */
+
+    border-radius: 12px; /* Arredonda os cantos do mapa */
+
+    overflow: hidden; /* Esconde qualquer parte do mapa que ultrapasse os cantos arredondados */
+}
+
+/* ========================= */
+/* RESPONSIVO */
+/* ========================= */
+
+@media (max-width: 900px) { /* Regras aplicadas apenas em telas com até 900px de largura */
+
+    .container {
+
+        flex-direction: column; /* Em celular, empilha todos os cards verticalmente */
+    }
+
+    .header h1 {
+
+        font-size: 1.5rem; /* Reduz o tamanho do título em telas pequenas */
+    }
+}
